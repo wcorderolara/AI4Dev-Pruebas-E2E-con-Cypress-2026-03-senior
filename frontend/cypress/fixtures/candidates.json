@@ -1,0 +1,30 @@
+[
+  {
+    "candidateId": 1,
+    "fullName": "Ada Lovelace",
+    "currentInterviewStep": "Initial Screening",
+    "averageScore": 5,
+    "applicationId": 101
+  },
+  {
+    "candidateId": 2,
+    "fullName": "Alan Turing",
+    "currentInterviewStep": "Technical Interview",
+    "averageScore": 4,
+    "applicationId": 102
+  },
+  {
+    "candidateId": 3,
+    "fullName": "Grace Hopper",
+    "currentInterviewStep": "Technical Interview",
+    "averageScore": 5,
+    "applicationId": 103
+  },
+  {
+    "candidateId": 4,
+    "fullName": "Linus Torvalds",
+    "currentInterviewStep": "Manager Interview",
+    "averageScore": 3,
+    "applicationId": 104
+  }
+]

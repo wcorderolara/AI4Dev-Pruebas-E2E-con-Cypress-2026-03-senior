@@ -252,10 +252,28 @@ No se requiere autenticación: los tests **navegan directo** (`cy.visit('/positi
 | Atributo | Presencia |
 |---|---|
 | `data-testid` | ❌ 0 |
-| `data-cy` | ❌ 0 |
+| `data-cy` | ⚠️ Parcial — añadidos en la interfaz `position` (ver §8.1) |
 | `data-test` | ❌ 0 |
 | `id` únicos | ⚠️ Parcial — vía `controlId` de react-bootstrap |
 | `aria-label` | ⚠️ Escaso (`aria-label="File"`, `aria-label="rating"`) |
+
+### 8.1 `data-cy` disponibles en la interfaz `position` (añadidos para Cypress)
+
+Selectores estables agregados específicamente para automatizar el ejercicio de la página de proceso de entrevistas (`/positions/:id`). Son los **mínimos necesarios** y no alteran lógica de negocio, estilos ni comportamiento.
+
+| Selector | Ubicación (componente / nodo) | Propósito en los tests |
+|---|---|---|
+| `[data-cy="position-page"]` | `PositionDetails.js` → `<Container>` raíz | Confirmar que la página de la posición cargó |
+| `[data-cy="position-title"]` | `PositionDetails.js` → `<h2>` con `{positionName}` | Aseverar el título de la posición |
+| `[data-cy="hiring-stage-column"]` | `StageColumn.js` → `<Card>` raíz (también es la `Droppable` zone) | Listar todas las columnas del Kanban / dropzone destino para DnD |
+| `[data-cy="hiring-stage-column"][data-cy-stage-id="<id>"]` | `StageColumn.js` → mismo `<Card>` | Seleccionar una columna específica por `stage.id` |
+| `[data-cy="candidate-card"]` | `CandidateCard.js` → `<Card>` raíz (también `Draggable`) | Listar todas las tarjetas / origen para DnD |
+| `[data-cy="candidate-card"][data-cy-candidate-id="<id>"]` | `CandidateCard.js` → mismo `<Card>` | Seleccionar una tarjeta específica por `candidate.id` |
+| `[data-cy="candidate-name"]` | `CandidateCard.js` → `<Card.Title>` | Aseverar el nombre visible del candidato |
+
+> **Convención:** se usa un `data-cy` por **tipo** (`hiring-stage-column`, `candidate-card`) más un atributo auxiliar `data-cy-<id-key>` con el id de la entidad. Esto evita romper la unicidad de `data-cy` y permite combinar selectores tipo + id (`[data-cy="candidate-card"][data-cy-candidate-id="42"]`) sin depender de coincidencia por prefijo (`^=`).
+
+> **Drop zone para DnD:** la `Droppable` de `react-beautiful-dnd` envuelve el `<Card>` raíz de `StageColumn`, así que el mismo `[data-cy="hiring-stage-column"]` sirve como zona destino del drag and drop. No se añadió un selector específico para la dropzone.
 
 **`id`/`controlId` disponibles (estables y aprovechables hoy):**
 - `AddCandidateForm`: `firstName`, `lastName`, `email`, `phone`, `address`, `cv`.

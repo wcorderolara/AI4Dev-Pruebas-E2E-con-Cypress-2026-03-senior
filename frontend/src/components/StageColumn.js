@@ -7,7 +7,13 @@ const StageColumn = ({ stage, index, onCardClick }) => (
     <Col md={3}>
         <Droppable droppableId={`${index}`}>
             {(provided) => (
-                <Card className="mb-4" ref={provided.innerRef} {...provided.droppableProps}>
+                <Card
+                    className="mb-4"
+                    ref={provided.innerRef}
+                    {...provided.droppableProps}
+                    data-cy="hiring-stage-column"
+                    data-cy-stage-id={stage.id}
+                >
                     <Card.Header className="text-center">{stage.title}</Card.Header>
                     <Card.Body>
                         {stage.candidates.map((candidate, idx) => (
